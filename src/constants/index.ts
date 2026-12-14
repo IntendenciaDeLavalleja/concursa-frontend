@@ -3,6 +3,11 @@ import { CONCURSO_ESTADOS, type ConcursoEstado, type FAQ } from '@/types';
 export const APP_NAME = 'Lavalleja Concursa';
 export const APP_DESCRIPTION = 'Portal de concursos públicos de la Intendencia de Lavalleja';
 
+export const DOCUMENT_ACTION_LABELS = {
+  print: 'Bases, Características del cargo, Resolución del tribunal, Competencias del cargo',
+  download: 'Anexos, Material de estudio',
+} as const;
+
 export const ESTADO_COLORS: Record<ConcursoEstado, { badge: string; dot: string }> = {
   abierto: { badge: 'badge-success', dot: 'bg-success' },
   en_proceso: { badge: 'badge-info', dot: 'bg-info' },

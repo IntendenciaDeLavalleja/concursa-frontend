@@ -1,5 +1,6 @@
 import { FileDown, FileText } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { DOCUMENT_ACTION_LABELS } from '@/constants';
 import { apiResourceUrl } from '@/services/api';
 import type { ConcursoDocumento } from '@/types';
 
@@ -40,7 +41,7 @@ export function ConcursoDocuments({ documentos, concursoSlug }: Props) {
                 : 'border border-base-300/50 hover:bg-base-200/50',
             ].join(' ');
             const subtitle = postula ? 'Formulario de postulación' : page ? 'Documento en el portal'
-              : descargaDirecta ? 'Descargar PDF oficial'
+              : descargaDirecta ? DOCUMENT_ACTION_LABELS.download
               : doc.url ? 'Archivo oficial. Se abre en otra pestaña.' : 'Archivo no disponible';
             const contents = (
               <>
@@ -57,7 +58,17 @@ export function ConcursoDocuments({ documentos, concursoSlug }: Props) {
             return (
               <li key={doc.id}>
                 {portalLink ? <Link to={portalLink} className={classes}>{contents}</Link>
-                  : doc.url ? <a href={apiResourceUrl(doc.url)} target={descargaDirecta ? undefined : '_blank'} rel="noopener noreferrer" className={classes}>{contents}</a>
+                  : doc.url ? (
+                    <a
+                      href={apiResourceUrl(doc.url)}
+                      target={descargaDirecta ? undefined : '_blank'}
+                      rel="noopener noreferrer"
+                      aria-description={descargaDirecta ? 'Descargar el documento oficial en PDF.' : undefined}
+                      className={classes}
+                    >
+                      {contents}
+                    </a>
+                  )
                   : <div className={classes}>{contents}</div>}
               </li>
             );

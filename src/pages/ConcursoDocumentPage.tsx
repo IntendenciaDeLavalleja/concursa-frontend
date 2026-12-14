@@ -1,10 +1,10 @@
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { SkeletonList } from '@/components/ui/Skeleton';
+import { DOCUMENT_ACTION_LABELS } from '@/constants';
 import { useConcurso } from '@/hooks/useConcursos';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { sanitizeHtml } from '@/lib/sanitizeHtml';
-import { cn } from '@/lib/utils';
 import { apiResourceUrl } from '@/services/api';
 import { Download, FileText, Printer } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
@@ -63,13 +63,6 @@ export default function ConcursoDocumentPage() {
     );
   }
 
-  const isC11Bases = concurso.slug === 'concurso-interno-administrativo-iv-c11-2026'
-    && documento.slug === 'bases-concurso';
-  const printLabel = isC11Bases
-    ? 'Bases, Características del cargo, Resolución del tribunal, Competencias del cargo'
-    : 'Imprimir o guardar como PDF';
-  const downloadLabel = isC11Bases ? 'Anexos, Material de estudio' : 'Descargar PDF oficial';
-
   return (
     <div className="document-page mx-auto max-w-4xl px-[min(1rem,4vw)] py-8 lg:px-8">
       <Breadcrumbs
@@ -87,7 +80,7 @@ export default function ConcursoDocumentPage() {
             Documento del concurso
           </div>
 
-          <div className={cn('flex flex-col gap-4', !isC11Bases && 'sm:flex-row sm:items-end sm:justify-between')}>
+          <div className="flex flex-col gap-4">
             <div>
               <h1 className="page-title @max-[10rem]:text-2xl">{documentName}</h1>
               <p className="mt-2 text-muted">{concurso.titulo}</p>
@@ -97,20 +90,20 @@ export default function ConcursoDocumentPage() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                aria-description={isC11Bases ? 'Imprimir el resumen de esta página o guardarlo como PDF.' : undefined}
-                className={cn('btn btn-outline gap-2', isC11Bases && 'grow basis-96')}
+                aria-description="Imprimir el contenido de esta página o guardarlo como PDF."
+                className="btn btn-outline grow basis-96 gap-2"
               >
                 <Printer className="size-4 shrink-0" aria-hidden="true" />
-                <span className="min-w-0 text-balance wrap-break-word">{printLabel}</span>
+                <span className="min-w-0 text-balance wrap-break-word">{DOCUMENT_ACTION_LABELS.print}</span>
               </button>
 
               {documento.download_url && (
                 <a
                   href={apiResourceUrl(documento.download_url)}
-                  aria-description={isC11Bases ? 'Descargar el PDF completo con las bases y los anexos.' : undefined}
-                  className={cn('btn btn-ghost gap-2', isC11Bases && 'grow')}
+                  aria-description="Descargar el documento oficial en PDF."
+                  className="btn btn-ghost grow gap-2"
                 >
-                  <span className="min-w-0 text-balance wrap-break-word">{downloadLabel}</span>
+                  <span className="min-w-0 text-balance wrap-break-word">{DOCUMENT_ACTION_LABELS.download}</span>
                   <Download className="size-4 shrink-0" aria-hidden="true" />
                 </a>
               )}
